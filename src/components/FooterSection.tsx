@@ -112,7 +112,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
                   CONNECT WITH US
                 </span>
                 <p className="text-emerald-100/90 text-xs sm:text-sm leading-relaxed">
-                  Connect with our engineering team, explore platform capabilities, or reach out directly on WhatsApp for institutional consultations.
+                  Connect with us, explore platform capabilities, or reach out directly on WhatsApp for institutional consultations.
                 </p>
               </div>
 
@@ -147,7 +147,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
 
                 {/* LinkedIn */}
                 <a
-                  href="https://www.linkedin.com/company/neotro-ltd"
+                  href="https://www.linkedin.com/company/neotro-ltd/"
                   target="_blank"
                   rel="noreferrer"
                   className="w-9 h-9 rounded-lg bg-[#0A3321] border border-emerald-700/40 flex items-center justify-center text-emerald-300 hover:text-white hover:bg-[#059669] hover:border-emerald-400 transition-all cursor-pointer shadow-xs"
