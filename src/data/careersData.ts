@@ -31,117 +31,101 @@ export const CULTURE_PILLARS: CulturePillar[] = [
 
 export const INITIAL_JOB_OPENINGS: JobOpening[] = [
   {
-    id: "eng-fullstack-sr",
-    title: "Senior Full-Stack Engineer (.NET Core & React)",
+    id: "intern-frontend",
+    title: "Frontend Engineering Intern",
     department: "Engineering",
-    location: "Lagos, Nigeria (Hybrid)",
-    type: "Full-time",
-    experienceLevel: "Senior",
-    summary: "Lead the technical design and delivery of multi-tenant cloud platforms, scalable backend services in C#/.NET Core, and performant React web interfaces.",
+    location: "Lagos / Hybrid (Nigeria)",
+    type: "Internship",
+    experienceLevel: "Entry",
+    summary: "Work alongside our product and engineering teams to build responsive, accessible user interfaces for Neotro's web platforms and client portals using React, TypeScript, and Tailwind CSS.",
     responsibilities: [
-      "Architect and implement scalable RESTful APIs and background services using C# and ASP.NET Core 9.",
-      "Design relational database schemas, query optimizations, and partitioned storage in SQL Server / PostgreSQL.",
-      "Build modular, responsive frontend features using React 19, TypeScript, and modern Tailwind CSS.",
-      "Mentor mid-level engineers, conduct rigorous code reviews, and champion clean architecture patterns.",
-      "Participate in high-reliability 99.9% uptime SLA monitoring, telemetry, and incident diagnostics."
+      "Assist in developing modular UI components using React, TypeScript, and Tailwind CSS.",
+      "Translate Figma designs and wireframes into clean, responsive web pages across desktop and mobile.",
+      "Integrate frontend views with backend REST APIs and handle loading and error states cleanly.",
+      "Participate in code reviews, sprint standups, and UI testing to improve overall product quality."
     ],
     requirements: [
-      "5+ years of software engineering experience with strong proficiency in C# and ASP.NET Core.",
-      "Deep understanding of relational database design, indexing, and EF Core / Dapper performance tuning.",
-      "Solid experience building modern single-page applications with React, TypeScript, and state management.",
-      "Hands-on familiarity with Docker, CI/CD pipelines, and cloud hosting (Azure / AWS / Vercel).",
-      "Demonstrated experience in domain-driven design, repository patterns, and automated testing."
+      "Foundational knowledge of HTML5, CSS3, JavaScript/TypeScript, and React.",
+      "Familiarity with Tailwind CSS or modern component-based styling workflows.",
+      "Basic understanding of Git version control and consuming REST APIs.",
+      "Strong eagerness to learn, collaborate, and take constructive feedback on your code.",
+      "Portfolio, GitHub profile, or sample web projects demonstrating your skills."
     ],
-    niceToHave: [
-      "Experience with school ERP or construction quantity takeoff domain workflows.",
-      "Familiarity with the Nigeria Data Protection Act (NDPA 2023) or enterprise compliance standards."
-    ],
-    techStack: ["C#", ".NET Core", "React", "TypeScript", "SQL Server", "Tailwind CSS", "Docker"],
+    techStack: ["React", "TypeScript", "Tailwind CSS", "Git", "REST APIs"],
     isOpen: true,
-    postedDate: "November 2026"
+    postedDate: "December 2026"
   },
   {
-    id: "eng-frontend-mid",
-    title: "Frontend Engineer (React / TypeScript / Tailwind)",
+    id: "intern-backend",
+    title: "Backend Engineering Intern",
     department: "Engineering",
-    location: "Lagos / Remote (Nigeria)",
-    type: "Full-time",
-    experienceLevel: "Mid-Level",
-    summary: "Craft high-performance, accessible, and responsive user interfaces for Neotro's suite of institutional web platforms and customer portals.",
+    location: "Lagos / Hybrid (Nigeria)",
+    type: "Internship",
+    experienceLevel: "Entry",
+    summary: "Learn and contribute to building reliable APIs, database schemas, and server-side business logic powering Neotro's institutional software systems.",
     responsibilities: [
-      "Develop responsive, pixel-accurate web applications with React 19, Vite, TypeScript, and Tailwind CSS.",
-      "Collaborate with UI/UX designers to translate Figma design systems into reusable component libraries.",
-      "Optimize web vital metrics, bundle chunking, and rendering performance across desktop and mobile devices.",
-      "Implement robust client-side validation, error handling, and accessible WCAG 2.2 AA interactions."
+      "Assist in building and maintaining RESTful API endpoints, authentication flows, and validation rules.",
+      "Write structured SQL queries, help model relational database tables, and optimize data retrieval.",
+      "Write unit and integration checks to verify API correctness and prevent regressions.",
+      "Collaborate with frontend and product interns to debug issues and ship end-to-end features."
     ],
     requirements: [
-      "3+ years of professional experience building web applications with modern React and TypeScript.",
-      "Expert knowledge of CSS3, responsive layouts, Tailwind CSS, and semantic HTML5.",
-      "Proficiency with RESTful API integration, TanStack Query or Axios, and asynchronous state handling.",
-      "Strong understanding of browser devtools, web performance profiling, and git workflows."
+      "Foundational programming experience in C# (.NET), Node.js/TypeScript, or Python.",
+      "Basic understanding of relational databases (SQL Server, PostgreSQL, or MySQL) and HTTP/REST concepts.",
+      "Familiarity with Git workflows and reading API documentation.",
+      "Strong problem-solving mindset and attention to data security and accuracy.",
+      "Sample backend projects, coursework, or GitHub repositories demonstrating API or database work."
     ],
-    niceToHave: [
-      "Experience with 3D web graphics (Three.js / WebGL) or SVG motion animations.",
-      "Experience writing unit and integration tests with Vitest or React Testing Library."
-    ],
-    techStack: ["React 19", "TypeScript", "Tailwind CSS", "Vite", "REST APIs", "Git"],
+    techStack: ["C# / .NET", "Node.js", "SQL", "REST APIs", "Git"],
     isOpen: true,
-    postedDate: "November 2026"
+    postedDate: "December 2026"
   },
   {
-    id: "des-product-mid",
-    title: "Product & UI/UX Designer",
+    id: "intern-uiux",
+    title: "UI/UX Design Intern",
     department: "Product & Design",
-    location: "Remote (Nigeria)",
-    type: "Full-time",
-    experienceLevel: "Mid-Level",
-    summary: "Shape the design language, user journeys, and interfaces for mission-critical software used daily by institutional administrators, teachers, and firms.",
+    location: "Lagos / Remote (Nigeria)",
+    type: "Internship",
+    experienceLevel: "Entry",
+    summary: "Support the design of intuitive user journeys, wireframes, and polished interfaces for web applications used by schools, businesses, and enterprise teams.",
     responsibilities: [
-      "Create high-fidelity wireframes, interactive prototypes, and design systems in Figma.",
-      "Conduct user research and usability testing with school administrators and enterprise users.",
-      "Work closely with frontend engineers to ensure design fidelity and cohesive interaction design.",
-      "Design intuitive data visualization dashboards, complex table grids, and report layouts."
+      "Create user flows, low-fidelity wireframes, and high-fidelity UI mockups in Figma.",
+      "Help maintain and expand reusable component libraries, typography scales, and design tokens.",
+      "Assist with usability feedback sessions and iterate on layouts to simplify complex workflows.",
+      "Collaborate closely with frontend developers during handoff to verify spacing, states, and visual polish."
     ],
     requirements: [
-      "3+ years of experience in digital product and UX/UI design for complex B2B or SaaS applications.",
-      "Mastery of Figma (auto-layout, components, variables, interactive prototyping).",
-      "Demonstrated portfolio showcasing complex desktop and mobile web workflows.",
-      "Strong grasp of information architecture, typography, color theory, and WCAG accessibility standards."
+      "Working knowledge of Figma (frames, auto-layout, components, and basic prototyping).",
+      "Strong eye for clean visual hierarchy, typography, spacing, and accessible color contrast.",
+      "Understanding of user-centered design principles for both desktop and mobile screens.",
+      "A design portfolio or case studies (Behance, Dribbble, Notion, or Figma links) showcasing your work."
     ],
-    niceToHave: [
-      "Basic understanding of HTML/CSS capabilities and design system tokens in Tailwind.",
-      "Experience designing software for the African education or construction sectors."
-    ],
-    techStack: ["Figma", "Design Systems", "Prototyping", "User Research", "WCAG AA"],
+    techStack: ["Figma", "Wireframing", "Prototyping", "Design Systems", "User Research"],
     isOpen: true,
-    postedDate: "November 2026"
+    postedDate: "December 2026"
   },
   {
-    id: "sol-implementation-spec",
-    title: "Client Solutions & Implementation Specialist",
-    department: "Client Solutions",
-    location: "Lagos, Nigeria",
-    type: "Full-time",
-    experienceLevel: "Mid-Level",
-    summary: "Bridge the gap between client operations and Neotro platforms—driving smooth onboarding, user training, and exceptional customer success.",
+    id: "intern-pm",
+    title: "Product Manager Intern",
+    department: "Product & Design",
+    location: "Lagos / Hybrid (Nigeria)",
+    type: "Internship",
+    experienceLevel: "Entry",
+    summary: "Gain hands-on experience shaping product requirements, coordinating sprint execution, and translating real customer needs into clear software deliverables.",
     responsibilities: [
-      "Guide new schools, firms, and enterprise clients through software setup, data migration, and launch.",
-      "Conduct interactive staff training sessions (in-person and remote) for school heads, teachers, and admins.",
-      "Serve as the primary technical point of contact for operational troubleshooting within our 4-hour SLA.",
-      "Gather user feedback, identify friction points, and advocate for feature improvements with the product team."
+      "Help gather user feedback, document product requirements, and write clear user stories and acceptance criteria.",
+      "Coordinate across design and engineering interns to track tasks, timelines, and release readiness.",
+      "Conduct competitor and market research across Nigerian education, construction, and enterprise software.",
+      "Participate in feature testing and user acceptance verification before releases go live."
     ],
     requirements: [
-      "2+ years of experience in client onboarding, technical customer success, or solutions consulting in tech.",
-      "Outstanding verbal and written communication skills with strong executive presentation ability.",
-      "High empathy and patience when training non-technical users on enterprise software systems.",
-      "Demonstrated ability to manage implementation timelines and coordinate multiple accounts concurrently."
+      "Strong written and verbal communication skills with the ability to break complex ideas into clear steps.",
+      "Analytical mindset with attention to detail, prioritization, and structured documentation.",
+      "Interest in technology products, software development lifecycles, and African B2B/institutional markets.",
+      "Prior experience leading a student project, community initiative, or product case study is a plus."
     ],
-    niceToHave: [
-      "Prior experience working with primary, secondary, or tertiary institutions in Nigeria.",
-      "Basic familiarity with spreadsheet formulas, CSV data formatting, and web SaaS platforms."
-    ],
-    techStack: ["SaaS Onboarding", "Customer Success", "Training", "Account Management", "CRM"],
+    techStack: ["Product Specs", "User Stories", "Agile / Sprints", "QA Testing", "Market Research"],
     isOpen: true,
-    postedDate: "November 2026"
+    postedDate: "December 2026"
   }
 ];

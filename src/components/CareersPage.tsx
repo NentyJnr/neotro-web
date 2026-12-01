@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { NeotroLogo } from './NeotroLogo';
-import { JobApplicationModal } from './JobApplicationModal';
 import { CULTURE_PILLARS, INITIAL_JOB_OPENINGS } from '../data/careersData';
-import type { JobOpening, JobDepartment } from '../types';
+import type { JobDepartment } from '../types';
 import { 
   ArrowLeft, 
   Briefcase, 
@@ -12,7 +11,7 @@ import {
   ChevronUp, 
   CheckCircle2, 
   Sparkles, 
-  Send,
+  Mail,
   Building2,
   Users
 } from 'lucide-react';
@@ -21,25 +20,28 @@ interface CareersPageProps {
   onBack: () => void;
 }
 
+const CAREERS_EMAIL = 'careers@neotroltd.com';
+
 export const CareersPage: React.FC<CareersPageProps> = ({ onBack }) => {
   const [selectedDepartment, setSelectedDepartment] = useState<JobDepartment>('all');
   const [expandedJobId, setExpandedJobId] = useState<string | null>(null);
-  const [applicationModalOpen, setApplicationModalOpen] = useState(false);
-  const [selectedJobForModal, setSelectedJobForModal] = useState<JobOpening | null>(null);
 
-  const departments: JobDepartment[] = ['all', 'Engineering', 'Product & Design', 'Client Solutions'];
+  const departments: JobDepartment[] = ['all', 'Engineering', 'Product & Design'];
 
   const filteredJobs = selectedDepartment === 'all'
     ? INITIAL_JOB_OPENINGS
     : INITIAL_JOB_OPENINGS.filter(j => j.department === selectedDepartment);
 
-  const handleOpenApplication = (job: JobOpening | null) => {
-    setSelectedJobForModal(job);
-    setApplicationModalOpen(true);
-  };
-
   const toggleJobExpansion = (jobId: string) => {
     setExpandedJobId(prev => prev === jobId ? null : jobId);
+  };
+
+  const getMailtoHref = (subjectTitle: string) => {
+    const subject = encodeURIComponent(`Application: ${subjectTitle}`);
+    const body = encodeURIComponent(
+      `Hello Neotro Team,\n\nI would like to apply for the ${subjectTitle} role.\n\nFull Name:\nPhone / WhatsApp:\nPortfolio / GitHub / LinkedIn:\n\n(Please remember to attach your CV/Resume before sending.)`
+    );
+    return `mailto:${CAREERS_EMAIL}?subject=${subject}&body=${body}`;
   };
 
   return (
@@ -68,7 +70,7 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onBack }) => {
               className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#093824] hover:bg-[#0D4A30] text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer shadow-xs"
             >
               <Briefcase className="w-4 h-4 text-[#10B981]" />
-              <span>View Openings</span>
+              <span>View Internships</span>
             </a>
           </div>
         </div>
@@ -80,13 +82,13 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onBack }) => {
           <div className="max-w-3xl">
             <span className="bg-[#DCFCE7] text-[#093824] text-xs font-bold tracking-wider uppercase px-3.5 py-1.5 rounded-md inline-flex items-center gap-2 mb-4 border border-[#BBF7D0]">
               <Sparkles className="w-3.5 h-3.5 text-[#059669]" />
-              CAREERS AT NEOTRO LTD
+              CAREERS &amp; INTERNSHIPS AT NEOTRO LTD
             </span>
             <h1 className="text-3xl sm:text-5xl font-bold font-display text-[#0B1F17] leading-tight mb-5">
               Build reliable software for modern organizations.
             </h1>
             <p className="text-base sm:text-lg text-[#4B5563] leading-relaxed mb-8">
-              Join our team of software engineers, system architects, and implementation specialists. We engineer custom digital platforms and domain engines designed around how Nigerian institutions and growing businesses actually operate.
+              Start and grow your career alongside our product, design, and software engineering teams. We build custom digital platforms designed around how Nigerian institutions and growing businesses actually operate.
             </p>
 
             <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm font-semibold text-[#0B1F17]">
@@ -96,7 +98,7 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onBack }) => {
               </div>
               <div className="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#F7F9F8] border border-slate-200">
                 <Users className="w-4 h-4 text-[#059669]" />
-                <span>Hybrid &bull; Outcome-Driven Teams</span>
+                <span>Hybrid &bull; Hands-On Mentorship</span>
               </div>
             </div>
           </div>
@@ -142,16 +144,20 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onBack }) => {
       <section id="openings" className="py-16 sm:py-24 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
             <div>
               <span className="bg-[#DCFCE7] text-[#093824] text-xs font-bold tracking-wider uppercase px-3.5 py-1.5 rounded-md inline-block mb-3 border border-[#BBF7D0]">
-                ACTIVE OPENINGS
+                INTERNSHIP OPENINGS
               </span>
               <h2 className="text-2xl sm:text-4xl font-bold font-display text-[#0B1F17]">
-                Open Roles Across Teams
+                Open Internship Roles
               </h2>
               <p className="text-sm text-[#4B5563] mt-2">
-                Explore available roles. All positions offer competitive compensation, hybrid flexibility, and room to grow.
+                To apply for any role, send your CV and portfolio/GitHub link directly to{' '}
+                <a href={`mailto:${CAREERS_EMAIL}`} className="font-bold text-[#093824] underline hover:text-[#059669]">
+                  {CAREERS_EMAIL}
+                </a>{' '}
+                with the role title as your subject.
               </p>
             </div>
 
@@ -220,13 +226,13 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onBack }) => {
                         {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                       </button>
 
-                      <button
-                        type="button"
-                        onClick={() => handleOpenApplication(job)}
+                      <a
+                        href={getMailtoHref(job.title)}
                         className="px-5 py-2 rounded-lg bg-[#093824] hover:bg-[#0D4A30] text-white text-xs font-bold transition-colors inline-flex items-center gap-1.5 cursor-pointer shadow-xs"
                       >
-                        <span>Apply Now</span>
-                      </button>
+                        <Mail className="w-3.5 h-3.5" />
+                        <span>Apply via Email</span>
+                      </a>
                     </div>
                   </div>
 
@@ -238,7 +244,7 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onBack }) => {
                         {/* Responsibilities */}
                         <div>
                           <h4 className="text-xs font-bold uppercase tracking-wider text-[#093824] mb-3">
-                            Key Responsibilities
+                            What You&rsquo;ll Work On
                           </h4>
                           <ul className="space-y-2">
                             {job.responsibilities.map((resp, i) => (
@@ -253,7 +259,7 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onBack }) => {
                         {/* Requirements */}
                         <div>
                           <h4 className="text-xs font-bold uppercase tracking-wider text-[#093824] mb-3">
-                            Qualifications &amp; Requirements
+                            What We Look For
                           </h4>
                           <ul className="space-y-2">
                             {job.requirements.map((req, i) => (
@@ -267,7 +273,7 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onBack }) => {
                           {job.techStack && (
                             <div className="mt-5">
                               <h5 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">
-                                Primary Tech Stack
+                                Tools &amp; Stack
                               </h5>
                               <div className="flex flex-wrap gap-1.5">
                                 {job.techStack.map((tech, i) => (
@@ -282,14 +288,20 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onBack }) => {
 
                       </div>
 
-                      <div className="mt-6 pt-4 border-t border-slate-100 flex justify-end">
-                        <button
-                          type="button"
-                          onClick={() => handleOpenApplication(job)}
-                          className="px-6 py-2.5 rounded-lg bg-[#093824] hover:bg-[#0D4A30] text-white text-xs font-bold transition-colors inline-flex items-center gap-2 cursor-pointer shadow-xs"
+                      <div className="mt-6 pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <p className="text-xs text-slate-500">
+                          Send your CV and links directly to{' '}
+                          <a href={`mailto:${CAREERS_EMAIL}`} className="font-semibold text-[#093824] underline">
+                            {CAREERS_EMAIL}
+                          </a>
+                        </p>
+                        <a
+                          href={getMailtoHref(job.title)}
+                          className="px-6 py-2.5 rounded-lg bg-[#093824] hover:bg-[#0D4A30] text-white text-xs font-bold transition-colors inline-flex items-center justify-center gap-2 cursor-pointer shadow-xs"
                         >
+                          <Mail className="w-3.5 h-3.5" />
                           <span>Apply for {job.title} &rarr;</span>
-                        </button>
+                        </a>
                       </div>
                     </div>
                   )}
@@ -298,28 +310,27 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onBack }) => {
             })}
           </div>
 
-          {/* 5. OPEN APPLICATION BANNER */}
+          {/* 5. DIRECT EMAIL APPLICATION BANNER */}
           <div className="mt-12 bg-linear-to-r from-[#093824] to-[#0A3321] rounded-2xl p-8 sm:p-10 text-white shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="max-w-2xl">
               <span className="px-3 py-1 rounded bg-emerald-800/60 text-emerald-200 text-xs font-bold uppercase tracking-wider inline-block mb-3 border border-emerald-700/50">
-                GENERAL TALENT POOL
+                HOW TO APPLY
               </span>
               <h3 className="text-xl sm:text-2xl font-bold font-display text-white mb-2">
-                Don&rsquo;t see a role matching your exact profile?
+                Send your application directly to {CAREERS_EMAIL}
               </h3>
               <p className="text-sm text-emerald-100/90 leading-relaxed">
-                We are always seeking exceptional engineers, technical writers, security analysts, and client specialists. Submit a spontaneous application and our leadership team will review your portfolio for future openings.
+                Attach your CV/Resume along with links to your portfolio, GitHub, or projects you have worked on, and include the internship role in your email subject line.
               </p>
             </div>
 
-            <button
-              type="button"
-              onClick={() => handleOpenApplication(null)}
+            <a
+              href={getMailtoHref('Internship Application')}
               className="px-6 py-3 rounded-lg bg-[#10B981] hover:bg-[#059669] text-white text-sm font-bold transition-colors inline-flex items-center gap-2 cursor-pointer shadow-md shrink-0"
             >
-              <Send className="w-4 h-4" />
-              <span>Submit Open Application</span>
-            </button>
+              <Mail className="w-4 h-4" />
+              <span>Email {CAREERS_EMAIL}</span>
+            </a>
           </div>
 
         </div>
@@ -333,7 +344,7 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onBack }) => {
               &larr; Return to Neotro Homepage
             </button>
             <span>&bull;</span>
-            <span>Careers &amp; Opportunities</span>
+            <span>Careers &amp; Internships</span>
           </div>
 
           <div>
@@ -341,15 +352,6 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onBack }) => {
           </div>
         </div>
       </footer>
-
-      {/* 7. APPLICATION MODAL */}
-      <JobApplicationModal
-        key={selectedJobForModal?.id || 'general'}
-        isOpen={applicationModalOpen}
-        onClose={() => setApplicationModalOpen(false)}
-        selectedJob={selectedJobForModal}
-        allJobs={INITIAL_JOB_OPENINGS}
-      />
 
     </div>
   );
