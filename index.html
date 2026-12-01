@@ -42,23 +42,75 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-  <!-- Structured Data: Organization & Website Schema (JSON-LD) -->
+  <!-- Structured Data: Organization, WebPage, Breadcrumb & WebSite Schema (JSON-LD) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://neotroltd.com/#webpage",
+        "url": "https://neotroltd.com/",
+        "name": "Neotro Ltd — Reliable Software & Digital Infrastructure for Modern Organizations",
+        "isPartOf": {
+          "@id": "https://neotroltd.com/#website"
+        },
+        "about": {
+          "@id": "https://neotroltd.com/#organization"
+        },
+        "description": "Neotro Ltd designs and deploys custom software platforms, web apps, enterprise portals, and automation workflows for growing businesses and modern organizations across Africa. NDPA compliant.",
+        "breadcrumb": {
+          "@id": "https://neotroltd.com/#breadcrumb"
+        },
+        "inLanguage": "en-NG"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://neotroltd.com/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://neotroltd.com/"
+          }
+        ]
+      },
       {
         "@type": "Organization",
         "@id": "https://neotroltd.com/#organization",
         "name": "Neotro Ltd",
         "legalName": "Neotro Limited",
         "url": "https://neotroltd.com/",
-        "logo": "https://neotroltd.com/favicon.svg",
-        "description": "Neotro Ltd designs and deploys AI-empowered software systems and digital infrastructure for schools, churches, construction firms, and enterprises across Nigeria and Africa.",
+        "logo": {
+          "@type": "ImageObject",
+          "@id": "https://neotroltd.com/#logo",
+          "inLanguage": "en-NG",
+          "url": "https://neotroltd.com/logos/neotro-official-logo.jpg",
+          "contentUrl": "https://neotroltd.com/logos/neotro-official-logo.jpg",
+          "width": 512,
+          "height": 512,
+          "caption": "Neotro Ltd Official Logo"
+        },
+        "image": {
+          "@id": "https://neotroltd.com/#logo"
+        },
+        "description": "Neotro Ltd designs and deploys AI-empowered software systems and digital infrastructure for schools, construction firms, and modern organizations across Nigeria and Africa.",
         "email": "info@neotroltd.com",
+        "telephone": "+2348030930762",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+234-803-093-0762",
+          "email": "info@neotroltd.com",
+          "contactType": "customer support",
+          "areaServed": "NG",
+          "availableLanguage": "English"
+        },
         "address": {
           "@type": "PostalAddress",
+          "streetAddress": "18 Kokoro Street, Awoyaya, Ajah, Lekki Corridor",
           "addressLocality": "Lagos",
+          "addressRegion": "Lagos",
           "addressCountry": "NG"
         },
         "sameAs": [
@@ -70,10 +122,11 @@
         "@id": "https://neotroltd.com/#website",
         "url": "https://neotroltd.com/",
         "name": "Neotro Ltd",
-        "description": "Intelligent Software Systems & Digital Portals for Nigerian Institutions",
+        "description": "Reliable Software & Digital Infrastructure for Modern Organizations",
         "publisher": {
           "@id": "https://neotroltd.com/#organization"
-        }
+        },
+        "inLanguage": "en-NG"
       }
     ]
   }

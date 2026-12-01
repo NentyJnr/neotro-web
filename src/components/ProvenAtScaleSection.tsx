@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Star } from 'lucide-react';
 import { DEFAULT_PARTNERS, type PartnerItem } from '../data/partnersData';
 
@@ -9,6 +9,8 @@ interface ProvenAtScaleSectionProps {
 export const ProvenAtScaleSection: React.FC<ProvenAtScaleSectionProps> = ({
   partners = DEFAULT_PARTNERS
 }) => {
+  const [failedLogos, setFailedLogos] = useState<Record<string, boolean>>({});
+
   return (
     <section id="partners" className="w-full bg-[#F7F9F8] py-16 sm:py-24 border-b border-[#E5E7EB]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -47,23 +49,38 @@ export const ProvenAtScaleSection: React.FC<ProvenAtScaleSectionProps> = ({
 
         {/* High-Contrast Partner Cards Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5 mb-12">
-          {partners.map((partner, idx) => (
-            <div
-              key={idx}
-              className="bg-white border border-[#E5E7EB] rounded-xl p-4 flex flex-col items-center text-center justify-between hover:border-[#093824] hover:shadow-sm transition-all"
-            >
-              <div className="w-10 h-10 rounded-lg bg-[#DCFCE7] flex items-center justify-center mb-2.5 border border-[#BBF7D0]">
-                {partner.icon}
+          {partners.map((partner, idx) => {
+            const showLogo = Boolean(partner.logoUrl) && !failedLogos[partner.name];
+            return (
+              <div
+                key={idx}
+                className="bg-white border border-[#E5E7EB] rounded-xl p-4 flex flex-col items-center text-center justify-between hover:border-[#093824] hover:shadow-sm transition-all"
+              >
+                {showLogo ? (
+                  <div className="w-12 h-12 rounded-xl bg-white flex items-center justify-center mb-2.5 border border-slate-200 p-1.5 overflow-hidden shadow-2xs">
+                    <img
+                      src={partner.logoUrl}
+                      alt={`${partner.name} logo`}
+                      loading="lazy"
+                      onError={() => setFailedLogos(prev => ({ ...prev, [partner.name]: true }))}
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
+                ) : (
+                  <div className="w-12 h-12 rounded-xl bg-[#DCFCE7] flex items-center justify-center mb-2.5 border border-[#BBF7D0]">
+                    {partner.icon}
+                  </div>
+                )}
+                <div>
+                  <h4 className="text-xs font-bold text-[#0B1F17] leading-tight">{partner.name}</h4>
+                  <span className="text-[10px] text-slate-500 block mt-0.5">{partner.type}</span>
+                </div>
+                <span className="mt-2.5 px-2 py-0.5 rounded-full bg-slate-100 text-[9.5px] font-mono font-medium text-slate-600 border border-slate-200">
+                  {partner.tag}
+                </span>
               </div>
-              <div>
-                <h4 className="text-xs font-bold text-[#0B1F17] leading-tight">{partner.name}</h4>
-                <span className="text-[10px] text-slate-500 block mt-0.5">{partner.type}</span>
-              </div>
-              <span className="mt-2.5 px-2 py-0.5 rounded-full bg-slate-100 text-[9.5px] font-mono font-medium text-slate-600 border border-slate-200">
-                {partner.tag}
-              </span>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         {/* Featured Institutional Testimonial Card */}

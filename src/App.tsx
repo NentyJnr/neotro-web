@@ -6,6 +6,7 @@ import { CareersPage } from './components/CareersPage';
 import { HeroSection } from './components/HeroSection';
 import { AboutSection } from './components/AboutSection';
 import { SolutionsSection } from './components/SolutionsSection';
+import { CapabilitiesExplorer } from './components/CapabilitiesExplorer';
 import { WhyNeotroSection } from './components/WhyNeotroSection';
 import { ProvenAtScaleSection } from './components/ProvenAtScaleSection';
 import { DEFAULT_PARTNERS } from './data/partnersData';
@@ -13,7 +14,7 @@ import { ContactSection, type ContactFormData } from './components/ContactSectio
 import { FooterSection } from './components/FooterSection';
 import { INITIAL_PROJECTS } from './data/initialData';
 import type { Project } from './types';
-import { ShieldCheck, X } from 'lucide-react';
+import { ArrowUp, ChevronDown, Globe, GraduationCap, HardHat, Layers, ShieldCheck, X } from 'lucide-react';
 
 const NAVIGATION_ITEMS = [
   { id: 'about', label: 'About' },
@@ -24,8 +25,10 @@ const NAVIGATION_ITEMS = [
 ];
 
 export function App() {
-  const [activeSection, setActiveSection] = useState<'top' | 'about' | 'sectors' | 'why-neotro' | 'partners' | 'contact'>('top');
+  const [activeSection, setActiveSection] = useState<'top' | 'about' | 'sectors' | 'capabilities' | 'why-neotro' | 'partners' | 'contact'>('top');
   const [platformCategory, setPlatformCategory] = useState<'education' | 'construction' | 'websites'>('education');
+  const [solutionsDropdownOpen, setSolutionsDropdownOpen] = useState(false);
+  const [showBackToTop, setShowBackToTop] = useState(false);
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -75,7 +78,18 @@ export function App() {
     const topEl = document.getElementById('top');
     if (topEl) observer.observe(topEl);
 
-    return () => observer.disconnect();
+    const capabilitiesEl = document.getElementById('capabilities');
+    if (capabilitiesEl) observer.observe(capabilitiesEl);
+
+    const handleScroll = () => {
+      setShowBackToTop(window.scrollY > 450);
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', handleScroll);
+    };
   }, []);
 
   // Sync client routes for direct routing, refresh, and browser history
@@ -312,19 +326,118 @@ export function App() {
 
           {/* Desktop Navigation Links */}
           <nav className="hidden md:flex items-center gap-8 text-sm font-semibold">
-            {navigationItems.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => scrollToSection(item.id)}
-                className={`transition-colors py-1 cursor-pointer ${
-                  activeSection === item.id 
-                    ? 'text-[#093824] border-b-2 border-[#093824]' 
-                    : 'text-[#4B5563] hover:text-[#093824]'
-                }`}
-              >
-                {item.label}
-              </button>
-            ))}
+            {navigationItems.map((item) => {
+              if (item.id === 'sectors') {
+                const isSolutionsActive = activeSection === 'sectors' || activeSection === 'capabilities';
+                return (
+                  <div
+                    key={item.id}
+                    className="relative"
+                    onMouseEnter={() => setSolutionsDropdownOpen(true)}
+                    onMouseLeave={() => setSolutionsDropdownOpen(false)}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSolutionsDropdownOpen(false);
+                        scrollToSection('sectors');
+                      }}
+                      aria-expanded={solutionsDropdownOpen}
+                      className={`transition-colors py-1 cursor-pointer inline-flex items-center gap-1 ${
+                        isSolutionsActive
+                          ? 'text-[#093824] border-b-2 border-[#093824]'
+                          : 'text-[#4B5563] hover:text-[#093824]'
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                      <ChevronDown className={`w-3.5 h-3.5 transition-transform ${solutionsDropdownOpen ? 'rotate-180' : ''}`} />
+                    </button>
+
+                    {solutionsDropdownOpen && (
+                      <div className="absolute left-0 top-full pt-2 w-72 z-50">
+                        <div className="bg-white border border-slate-200 rounded-xl shadow-xl p-2 space-y-1">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setPlatformCategory('education');
+                              setSolutionsDropdownOpen(false);
+                              scrollToSection('sectors');
+                            }}
+                            className="w-full text-left px-3 py-2.5 rounded-lg hover:bg-[#F7F9F8] transition-colors flex items-start gap-3 cursor-pointer"
+                          >
+                            <GraduationCap className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
+                            <div>
+                              <span className="text-xs font-bold text-[#0B1F17] block">Education Platforms</span>
+                              <span className="text-[11px] font-normal text-slate-500">School Portal, Lecturra AI, SmartCheck</span>
+                            </div>
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setPlatformCategory('construction');
+                              setSolutionsDropdownOpen(false);
+                              scrollToSection('sectors');
+                            }}
+                            className="w-full text-left px-3 py-2.5 rounded-lg hover:bg-[#F7F9F8] transition-colors flex items-start gap-3 cursor-pointer"
+                          >
+                            <HardHat className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
+                            <div>
+                              <span className="text-xs font-bold text-[#0B1F17] block">Construction &amp; QS Suite</span>
+                              <span className="text-[11px] font-normal text-slate-500">Neoppe BOQ Takeoff, TakeoffPro</span>
+                            </div>
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setPlatformCategory('websites');
+                              setSolutionsDropdownOpen(false);
+                              scrollToSection('sectors');
+                            }}
+                            className="w-full text-left px-3 py-2.5 rounded-lg hover:bg-[#F7F9F8] transition-colors flex items-start gap-3 cursor-pointer"
+                          >
+                            <Globe className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
+                            <div>
+                              <span className="text-xs font-bold text-[#0B1F17] block">Websites &amp; Enterprise Portals</span>
+                              <span className="text-[11px] font-normal text-slate-500">Custom Web Apps &amp; OmniBiz B2B</span>
+                            </div>
+                          </button>
+
+                          <div className="border-t border-slate-100 my-1" />
+
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setSolutionsDropdownOpen(false);
+                              scrollToSection('capabilities');
+                            }}
+                            className="w-full text-left px-3 py-2 rounded-lg hover:bg-[#DCFCE7]/50 transition-colors flex items-center gap-2.5 cursor-pointer"
+                          >
+                            <Layers className="w-4 h-4 text-[#093824] shrink-0" />
+                            <span className="text-xs font-bold text-[#093824]">Architecture &amp; Capabilities Explorer</span>
+                          </button>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => scrollToSection(item.id)}
+                  className={`transition-colors py-1 cursor-pointer ${
+                    activeSection === item.id 
+                      ? 'text-[#093824] border-b-2 border-[#093824]' 
+                      : 'text-[#4B5563] hover:text-[#093824]'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
             <button
               onClick={handleOpenCareers}
               className="transition-colors py-1 cursor-pointer text-[#4B5563] hover:text-[#093824] inline-flex items-center gap-1.5"
@@ -372,6 +485,11 @@ export function App() {
         onDiscussProject={() => scrollToSection('contact')}
       />
 
+      {/* 4B. VERTICAL CAPABILITIES & ARCHITECTURE EXPLORER */}
+      <CapabilitiesExplorer
+        onRequestScoping={(serviceKey) => scrollToSection('contact', serviceKey)}
+      />
+
       {/* 5. WHY NEOTRO */}
       <WhyNeotroSection />
 
@@ -399,7 +517,20 @@ export function App() {
         scrollToSection={scrollToSection}
         onOpenCareers={handleOpenCareers}
         onOpenPrivacyPolicy={handleOpenPrivacyPolicy}
+        onOpenTerms={() => setPrivacyModalOpen('terms')}
       />
+
+      {/* Floating Back-to-Top Button */}
+      {showBackToTop && (
+        <button
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          aria-label="Back to top"
+          className="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-[#093824] hover:bg-[#0D4A30] text-white border border-emerald-400/30 shadow-lg hover:shadow-xl flex items-center justify-center transition-all cursor-pointer active:scale-95"
+        >
+          <ArrowUp className="w-5 h-5" />
+        </button>
+      )}
 
       {/* 9. PRIVACY POLICY & TERMS MODAL */}
       {privacyModalOpen && (

@@ -5,12 +5,14 @@ interface FooterSectionProps {
   scrollToSection: (id: string) => void;
   onOpenCareers: () => void;
   onOpenPrivacyPolicy: () => void;
+  onOpenTerms: () => void;
 }
 
 export const FooterSection: React.FC<FooterSectionProps> = ({
   scrollToSection,
   onOpenCareers,
-  onOpenPrivacyPolicy
+  onOpenPrivacyPolicy,
+  onOpenTerms
 }) => {
   return (
     <footer className="w-full bg-[#093824] border-t border-[#0D4A30] text-white pt-16 pb-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
@@ -74,6 +76,16 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
                 </button>
               </li>
               <li>
+                <button onClick={() => scrollToSection('sectors')} className="hover:text-white transition-colors cursor-pointer">
+                  Solutions
+                </button>
+              </li>
+              <li>
+                <button onClick={() => scrollToSection('capabilities')} className="hover:text-white transition-colors cursor-pointer">
+                  Capabilities
+                </button>
+              </li>
+              <li>
                 <button onClick={onOpenCareers} className="hover:text-white transition-colors cursor-pointer inline-flex items-center gap-1.5">
                   <span>Careers</span>
                   <span className="px-1.5 py-0.2 text-[9px] font-bold rounded bg-emerald-700/60 text-emerald-200">
@@ -98,6 +110,11 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
               <li>
                 <button onClick={onOpenPrivacyPolicy} className="hover:text-white transition-colors cursor-pointer text-left">
                   Data protection policy
+                </button>
+              </li>
+              <li>
+                <button onClick={onOpenTerms} className="hover:text-white transition-colors cursor-pointer text-left">
+                  Terms of service &amp; SLAs
                 </button>
               </li>
             </ul>
