@@ -47,35 +47,43 @@ export const ProvenAtScaleSection: React.FC<ProvenAtScaleSectionProps> = ({
           </div>
         </div>
 
-        {/* High-Contrast Partner Cards Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5 mb-12">
+        {/* Partner Cards Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
           {partners.map((partner, idx) => {
             const showLogo = Boolean(partner.logoUrl) && !failedLogos[partner.name];
             return (
               <div
                 key={idx}
-                className="bg-white border border-[#E5E7EB] rounded-xl p-4 flex flex-col items-center text-center justify-between hover:border-[#093824] hover:shadow-sm transition-all"
+                className="bg-white border border-[#E5E7EB] rounded-2xl p-5 flex flex-col items-center text-center justify-between hover:border-[#093824] hover:shadow-md transition-all"
               >
                 {showLogo ? (
-                  <div className="w-12 h-12 rounded-xl bg-white flex items-center justify-center mb-2.5 border border-slate-200 p-1.5 overflow-hidden shadow-2xs">
+                  <div
+                    className={`w-full h-16 rounded-xl flex items-center justify-center mb-4 px-4 py-2 overflow-hidden border ${
+                      partner.darkLogoBg
+                        ? 'bg-[#0B1F17] border-[#093824]'
+                        : 'bg-slate-50/70 border-slate-200/80'
+                    }`}
+                  >
                     <img
                       src={partner.logoUrl}
                       alt={`${partner.name} logo`}
                       loading="lazy"
                       onError={() => setFailedLogos(prev => ({ ...prev, [partner.name]: true }))}
-                      className="w-full h-full object-contain"
+                      className="max-h-12 w-auto max-w-full object-contain"
                     />
                   </div>
                 ) : (
-                  <div className="w-12 h-12 rounded-xl bg-[#DCFCE7] flex items-center justify-center mb-2.5 border border-[#BBF7D0]">
-                    {partner.icon}
+                  <div className="w-full h-16 rounded-xl bg-[#F7F9F8] border border-slate-200/80 flex items-center justify-center gap-2.5 mb-4 px-4">
+                    <div className="w-10 h-10 rounded-lg bg-[#DCFCE7] flex items-center justify-center border border-[#BBF7D0] shrink-0">
+                      {partner.icon}
+                    </div>
                   </div>
                 )}
                 <div>
-                  <h4 className="text-xs font-bold text-[#0B1F17] leading-tight">{partner.name}</h4>
-                  <span className="text-[10px] text-slate-500 block mt-0.5">{partner.type}</span>
+                  <h4 className="text-sm font-bold text-[#0B1F17] leading-tight">{partner.name}</h4>
+                  <span className="text-xs text-slate-500 block mt-1">{partner.type}</span>
                 </div>
-                <span className="mt-2.5 px-2 py-0.5 rounded-full bg-slate-100 text-[9.5px] font-mono font-medium text-slate-600 border border-slate-200">
+                <span className="mt-3.5 px-3 py-1 rounded-full bg-slate-100 text-[10.5px] font-mono font-medium text-slate-600 border border-slate-200">
                   {partner.tag}
                 </span>
               </div>

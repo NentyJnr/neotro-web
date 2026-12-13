@@ -6,6 +6,7 @@ export interface PartnerItem {
   type: string;
   tag: string;
   logoUrl?: string;
+  darkLogoBg?: boolean;
   icon: React.ReactNode;
 }
 
@@ -28,6 +29,7 @@ export const DEFAULT_PARTNERS: PartnerItem[] = [
     subtitle: "Nigeria Limited",
     type: "Geospatial & Land Systems",
     logoUrl: "/logos/tosphy-logo.png",
+    darkLogoBg: true,
     tag: "GIS & Surveying",
     icon: (
       <svg className="w-5 h-5 text-[#059669]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -61,34 +63,6 @@ export const DEFAULT_PARTNERS: PartnerItem[] = [
         <path d="M12 2L2 7l10 5 10-5-10-5z" />
         <path d="M2 17l10 5 10-5" />
         <path d="M2 12l10 5 10-5" />
-      </svg>
-    )
-  },
-  {
-    name: "BuildCore QS Partners",
-    subtitle: "Quantity Surveying Consultants",
-    type: "Construction Estimation",
-    tag: "Neoppe Takeoff Partner",
-    icon: (
-      <svg className="w-5 h-5 text-[#059669]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M3 21h18" />
-        <path d="M5 21V7l8-4v18" />
-        <path d="M19 21V11l-6-3" />
-        <path d="M9 9h1" />
-        <path d="M9 13h1" />
-        <path d="M9 17h1" />
-      </svg>
-    )
-  },
-  {
-    name: "CrownGate College",
-    subtitle: "Secondary Academic Academy",
-    type: "College Education",
-    tag: "Result Compilations",
-    icon: (
-      <svg className="w-5 h-5 text-[#10B981]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7z" />
-        <path d="M5 20h14" />
       </svg>
     )
   }
