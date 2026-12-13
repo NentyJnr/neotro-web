@@ -1,9 +1,9 @@
 import React from 'react';
-import { GraduationCap, HardHat, Globe, ArrowRight } from 'lucide-react';
+import { GraduationCap, HardHat, ArrowRight } from 'lucide-react';
 
 interface SolutionsSectionProps {
-  platformCategory: 'education' | 'construction' | 'websites';
-  onSelectCategory: (category: 'education' | 'construction' | 'websites') => void;
+  platformCategory: 'education' | 'construction';
+  onSelectCategory: (category: 'education' | 'construction') => void;
   onSelectService: (service: string) => void;
   onDiscussProject: () => void;
 }
@@ -31,7 +31,7 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({
           </p>
         </div>
 
-        {/* 3 Sector Tabs: Education, Construction, Websites */}
+        {/* 2 Sector Tabs: Education, Construction */}
         <div className="flex items-center gap-2 sm:gap-3 flex-wrap mb-10 pb-4 border-b border-[#E5E7EB]">
           <button
             type="button"
@@ -58,19 +58,6 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({
             <HardHat className={`w-4 h-4 ${platformCategory === 'construction' ? 'text-[#34D399]' : 'text-slate-500'}`} />
             <span>Construction</span>
           </button>
-
-          <button
-            type="button"
-            onClick={() => onSelectCategory('websites')}
-            className={`px-5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm transition-all inline-flex items-center gap-2 cursor-pointer ${
-              platformCategory === 'websites'
-                ? 'bg-[#093824] text-white shadow-md ring-2 ring-[#059669]/30'
-                : 'bg-white text-slate-700 border border-slate-200 hover:border-[#093824] hover:bg-slate-50'
-            }`}
-          >
-            <Globe className={`w-4 h-4 ${platformCategory === 'websites' ? 'text-[#34D399]' : 'text-slate-500'}`} />
-            <span>Websites</span>
-          </button>
         </div>
 
         {/* TAB 1: EDUCATION PROJECTS SECTION */}
@@ -82,7 +69,7 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({
                   EDUCATION SOLUTIONS
                 </span>
                 <h3 className="text-xl sm:text-2xl font-bold font-display text-[#0B1F17] mt-0.5">
-                  School Management, AI Assessment &amp; Smart Attendance
+                  School Management &amp; AI Assessment
                 </h3>
               </div>
               <span className="text-xs text-slate-500 font-medium">
@@ -90,7 +77,7 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({
               </span>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {/* PLATFORM 1: Neotro School Portal */}
               <div className="bg-white rounded-2xl overflow-hidden border border-[#E5E7EB] shadow-xs hover:shadow-lg transition-all flex flex-col justify-between group">
                 <div>
@@ -200,75 +187,6 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({
                   </a>
                 </div>
               </div>
-
-              {/* PLATFORM 3: SmartCheck Campus Attendance & RFID Relay */}
-              <div className="bg-white rounded-2xl overflow-hidden border border-[#E5E7EB] shadow-xs hover:shadow-lg transition-all flex flex-col justify-between group">
-                <div>
-                  <div className="bg-slate-100 px-5 py-3 border-b border-slate-200 flex items-center justify-between">
-                    <span className="text-xs font-bold tracking-wider uppercase text-[#093824] bg-[#DCFCE7] px-2.5 py-0.5 rounded border border-[#BBF7D0]">
-                      CAMPUS ACCESS
-                    </span>
-                    <span className="text-[11px] font-mono text-slate-500 font-semibold">RFID &amp; Real-Time Verification</span>
-                  </div>
-
-                  <div className="p-5 bg-gradient-to-br from-slate-100 via-emerald-50/50 to-[#DCFCE7]/30 border-b border-slate-200">
-                    <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-4 space-y-3">
-                      <div className="flex items-center justify-between border-b border-slate-100 pb-2">
-                        <div className="flex items-center gap-2">
-                          <div className="w-5 h-5 rounded bg-[#093824] text-white font-black text-xs flex items-center justify-center">A</div>
-                          <span className="font-bold text-xs text-[#0B1F17]">Neotro Check-in Relay</span>
-                        </div>
-                        <span className="bg-emerald-100 text-[#093824] text-[11px] font-bold px-2 py-0.5 rounded border border-emerald-200">
-                          Live Sync
-                        </span>
-                      </div>
-
-                      <div className="grid grid-cols-2 gap-2 text-xs">
-                        <div className="bg-[#F7F9F8] p-2 rounded-lg border border-slate-200">
-                          <span className="text-slate-400 block text-[10px] font-medium">Verified Today</span>
-                          <span className="font-bold text-[#059669] block">1,842 Check-ins</span>
-                        </div>
-                        <div className="bg-[#F7F9F8] p-2 rounded-lg border border-slate-200">
-                          <span className="text-slate-400 block text-[10px] font-medium">Proxy Rate</span>
-                          <span className="font-bold text-[#093824] block">0.00% (Strict)</span>
-                        </div>
-                      </div>
-
-                      <div className="border border-slate-200 rounded-lg p-2.5 bg-[#F7F9F8] text-xs space-y-1">
-                        <div className="flex justify-between items-center text-slate-700 font-medium">
-                          <span>Adebayo O. (Gate A)</span>
-                          <span className="text-[#059669] font-bold font-mono">08:14 AM — NFC Verified</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="p-6">
-                    <div className="flex items-center justify-between gap-2 mb-2">
-                      <h3 className="text-xl font-bold font-display text-[#0B1F17]">
-                        SmartCheck Attendance
-                      </h3>
-                      <span className="text-[11px] font-semibold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200/70 whitespace-nowrap">
-                        Hardware Sync
-                      </span>
-                    </div>
-                    <p className="text-[#4B5563] text-sm leading-relaxed mb-6">
-                      A hardware-synchronized attendance verification system for schools, corporate facilities, and events—eliminating proxy check-ins, triggering automated parent SMS alerts, and producing verified attendance audits.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="px-6 pb-6 pt-0">
-                  <button
-                    type="button"
-                    onClick={() => onSelectService('Attendance & ID systems')}
-                    className="w-full py-2.5 px-4 rounded-lg bg-[#093824] hover:bg-[#0D4A30] text-white font-semibold text-xs transition-all shadow-xs inline-flex items-center justify-center gap-1.5 cursor-pointer"
-                  >
-                    <span>Inquire Attendance Setup</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </div>
             </div>
           </div>
         )}
@@ -282,15 +200,15 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({
                   CONSTRUCTION &amp; ESTIMATING SUITE
                 </span>
                 <h3 className="text-xl sm:text-2xl font-bold font-display text-[#0B1F17] mt-0.5">
-                  Quantity Surveying, Digital Takeoff &amp; Rate Intelligence
+                  Quantity Surveying &amp; Digital Takeoff
                 </h3>
               </div>
               <span className="text-xs text-slate-500 font-medium">
-                2 precision engines for quantity surveyors, civil contractors &amp; developers
+                Precision takeoff engine for quantity surveyors, civil contractors &amp; developers
               </span>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="grid grid-cols-1 max-w-2xl gap-8">
               {/* PLATFORM 1: Neoppe QS Takeoff Engine */}
               <div className="bg-white rounded-2xl overflow-hidden border border-[#E5E7EB] shadow-xs hover:shadow-lg transition-all flex flex-col justify-between group">
                 <div>
@@ -356,243 +274,6 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({
                     className="w-full py-2.5 px-4 rounded-lg bg-[#093824] hover:bg-[#0D4A30] text-white font-semibold text-xs transition-all shadow-xs inline-flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <span>Explore Neoppe Takeoff</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </div>
-
-              {/* PLATFORM 2: TakeoffPro Digital Estimating Suite */}
-              <div className="bg-white rounded-2xl overflow-hidden border border-[#E5E7EB] shadow-xs hover:shadow-lg transition-all flex flex-col justify-between group">
-                <div>
-                  <div className="bg-slate-100 px-5 py-3 border-b border-slate-200 flex items-center justify-between">
-                    <span className="text-xs font-bold tracking-wider uppercase text-[#093824] bg-[#DCFCE7] px-2.5 py-0.5 rounded border border-[#BBF7D0]">
-                      ESTIMATING &amp; TENDER
-                    </span>
-                    <span className="text-[11px] font-mono text-slate-500 font-semibold">Market Rates &amp; Cost Hub</span>
-                  </div>
-
-                  <div className="p-5 bg-gradient-to-br from-emerald-950 via-[#0B251A] to-slate-900 border-b border-slate-200 text-white">
-                    <div className="bg-black/50 rounded-xl border border-emerald-800/40 p-4 space-y-3">
-                      <div className="flex items-center justify-between border-b border-emerald-800/30 pb-2">
-                        <div className="flex items-center gap-2">
-                          <div className="w-5 h-5 rounded bg-[#10B981] text-[#093824] font-black text-xs flex items-center justify-center">T</div>
-                          <span className="font-bold text-xs text-white">TakeoffPro Cost Intelligence</span>
-                        </div>
-                        <span className="bg-emerald-500/20 text-emerald-300 text-[11px] font-bold px-2 py-0.5 rounded border border-emerald-500/40">
-                          Audited Rates
-                        </span>
-                      </div>
-
-                      <div className="grid grid-cols-3 gap-2 text-xs">
-                        <div className="bg-emerald-950/70 p-2 rounded-lg border border-emerald-800/30">
-                          <span className="text-emerald-400/80 block text-[10px] font-medium">Concrete (G25)</span>
-                          <span className="font-bold text-white block">₦185k/m³</span>
-                        </div>
-                        <div className="bg-emerald-950/70 p-2 rounded-lg border border-emerald-800/30">
-                          <span className="text-emerald-400/80 block text-[10px] font-medium">Rebar (16mm)</span>
-                          <span className="font-bold text-white block">₦950k/t</span>
-                        </div>
-                        <div className="bg-emerald-950/70 p-2 rounded-lg border border-emerald-800/30">
-                          <span className="text-emerald-400/80 block text-[10px] font-medium">Tender Parity</span>
-                          <span className="font-bold text-[#10B981] block">±1.2% Var</span>
-                        </div>
-                      </div>
-
-                      <div className="bg-black/60 rounded-lg p-2 border border-emerald-900/40 font-mono text-[10.5px] text-emerald-300">
-                        <div>[BESMM4 AUDIT] 4-Storey Faculty Block: Bill 3 Substructure Verified</div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="p-6">
-                    <div className="flex items-center justify-between gap-2 mb-2">
-                      <h3 className="text-xl font-bold font-display text-[#0B1F17]">
-                        TakeoffPro Estimating
-                      </h3>
-                      <span className="text-[11px] font-semibold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200/70 whitespace-nowrap">
-                        Tender Intelligence
-                      </span>
-                    </div>
-                    <p className="text-[#4B5563] text-sm leading-relaxed mb-6">
-                      A cloud-based quantity surveying and cost-modelling suite converting CAD/PDF blueprints directly into auditable Bills of Quantities (BOQ) with live market rate analyses and subcontractor tender comparison.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="px-6 pb-6 pt-0">
-                  <button
-                    type="button"
-                    onClick={() => onSelectService('Construction & QS technology')}
-                    className="w-full py-2.5 px-4 rounded-lg bg-[#093824] hover:bg-[#0D4A30] text-white font-semibold text-xs transition-all shadow-xs inline-flex items-center justify-center gap-1.5 cursor-pointer"
-                  >
-                    <span>Request Estimating Demo</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* TAB 3: WEBSITES PROJECTS SECTION */}
-        {platformCategory === 'websites' && (
-          <div className="space-y-8 animate-fadeIn">
-            <div className="flex items-center justify-between flex-wrap gap-2 pb-2">
-              <div>
-                <span className="text-xs font-bold text-[#059669] uppercase tracking-wider font-mono">
-                  CUSTOM WEBSITES &amp; ENTERPRISE PORTALS
-                </span>
-                <h3 className="text-xl sm:text-2xl font-bold font-display text-[#0B1F17] mt-0.5">
-                  High-Performance Institutional Websites &amp; Operations Portals
-                </h3>
-              </div>
-              <span className="text-xs text-slate-500 font-medium">
-                2 bespoke web solutions engineered from scratch with zero generic templates
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {/* PLATFORM 1: Bespoke Institutional & Corporate Websites */}
-              <div className="bg-white rounded-2xl overflow-hidden border border-[#E5E7EB] shadow-xs hover:shadow-lg transition-all flex flex-col justify-between group">
-                <div>
-                  <div className="bg-slate-100 px-5 py-3 border-b border-slate-200 flex items-center justify-between">
-                    <span className="text-xs font-bold tracking-wider uppercase text-[#093824] bg-[#DCFCE7] px-2.5 py-0.5 rounded border border-[#BBF7D0]">
-                      CUSTOM WEBSITES
-                    </span>
-                    <span className="text-[11px] font-mono text-slate-500 font-semibold">Modern React &amp; Next.js</span>
-                  </div>
-
-                  <div className="p-5 bg-gradient-to-br from-slate-900 via-emerald-950/80 to-[#093824] border-b border-slate-200 text-white">
-                    <div className="bg-white/10 backdrop-blur-md rounded-xl border border-white/20 p-4 space-y-3">
-                      <div className="flex items-center justify-between border-b border-white/10 pb-2">
-                        <div className="flex items-center gap-2">
-                          <div className="w-2.5 h-2.5 rounded-full bg-red-400" />
-                          <div className="w-2.5 h-2.5 rounded-full bg-amber-400" />
-                          <div className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
-                          <span className="text-[11px] font-mono text-emerald-200/80 ml-2">https://client.neotro.com</span>
-                        </div>
-                        <span className="bg-emerald-500/20 text-emerald-300 text-[11px] font-bold px-2 py-0.5 rounded border border-emerald-500/30">
-                          99/100 Perf
-                        </span>
-                      </div>
-
-                      <div className="grid grid-cols-3 gap-2 text-xs">
-                        <div className="bg-black/40 p-2 rounded-lg border border-white/10">
-                          <span className="text-emerald-400/80 block text-[10px] font-medium">Lighthouse</span>
-                          <span className="font-bold text-white block">100% SEO</span>
-                        </div>
-                        <div className="bg-black/40 p-2 rounded-lg border border-white/10">
-                          <span className="text-emerald-400/80 block text-[10px] font-medium">Speed (LCP)</span>
-                          <span className="font-bold text-emerald-300 block">0.68s Load</span>
-                        </div>
-                        <div className="bg-black/40 p-2 rounded-lg border border-white/10">
-                          <span className="text-emerald-400/80 block text-[10px] font-medium">Architecture</span>
-                          <span className="font-bold text-white block">React / Next</span>
-                        </div>
-                      </div>
-
-                      <div className="bg-black/50 rounded-lg p-2 border border-white/10 font-mono text-[10.5px] text-emerald-200 flex items-center justify-between">
-                        <span>NDPA 2023 Statutory Aligned</span>
-                        <span className="text-emerald-400 font-bold">Zero-Template Code</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="p-6">
-                    <div className="flex items-center justify-between gap-2 mb-2">
-                      <h3 className="text-xl font-bold font-display text-[#0B1F17]">
-                        Institutional Websites
-                      </h3>
-                      <span className="text-[11px] font-semibold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200/70 whitespace-nowrap">
-                        Bespoke Engineering
-                      </span>
-                    </div>
-                    <p className="text-[#4B5563] text-sm leading-relaxed mb-6">
-                      Custom-engineered corporate and institutional web applications designed from scratch—zero generic templates. Features tailored design systems, ultra-fast CDN delivery, and custom administrative control panels.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="px-6 pb-6 pt-0">
-                  <button
-                    type="button"
-                    onClick={() => onSelectService('Business portals')}
-                    className="w-full py-2.5 px-4 rounded-lg bg-[#093824] hover:bg-[#0D4A30] text-white font-semibold text-xs transition-all shadow-xs inline-flex items-center justify-center gap-1.5 cursor-pointer"
-                  >
-                    <span>Request Website Consultation</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </div>
-
-              {/* PLATFORM 2: OmniBiz Merchant Order & B2B Inventory Hub */}
-              <div className="bg-white rounded-2xl overflow-hidden border border-[#E5E7EB] shadow-xs hover:shadow-lg transition-all flex flex-col justify-between group">
-                <div>
-                  <div className="bg-slate-100 px-5 py-3 border-b border-slate-200 flex items-center justify-between">
-                    <span className="text-xs font-bold tracking-wider uppercase text-[#093824] bg-[#DCFCE7] px-2.5 py-0.5 rounded border border-[#BBF7D0]">
-                      ENTERPRISE PORTALS
-                    </span>
-                    <span className="text-[11px] font-mono text-slate-500 font-semibold">B2B Order &amp; Inventory Hub</span>
-                  </div>
-
-                  <div className="p-5 bg-gradient-to-br from-emerald-900/10 via-slate-50 to-emerald-50 border-b border-slate-200">
-                    <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-4 space-y-3">
-                      <div className="flex items-center justify-between border-b border-slate-100 pb-2">
-                        <div className="flex items-center gap-2">
-                          <div className="w-5 h-5 rounded bg-[#093824] text-[#BBF7D0] font-black text-xs flex items-center justify-center">O</div>
-                          <span className="font-bold text-xs text-[#0B1F17]">OmniBiz B2B Order Console</span>
-                        </div>
-                        <span className="bg-emerald-100 text-[#093824] text-[11px] font-bold px-2 py-0.5 rounded border border-emerald-200">
-                          Live Gateway
-                        </span>
-                      </div>
-
-                      <div className="grid grid-cols-3 gap-2 text-xs">
-                        <div className="bg-[#F7F9F8] p-2 rounded-lg border border-slate-200">
-                          <span className="text-slate-400 block text-[10px] font-medium">Monthly Volume</span>
-                          <span className="font-bold text-[#0B1F17] block">₦450M+ GMV</span>
-                        </div>
-                        <div className="bg-[#F7F9F8] p-2 rounded-lg border border-slate-200">
-                          <span className="text-slate-400 block text-[10px] font-medium">Distributors</span>
-                          <span className="font-bold text-[#059669] block">120+ Active</span>
-                        </div>
-                        <div className="bg-[#F7F9F8] p-2 rounded-lg border border-slate-200">
-                          <span className="text-slate-400 block text-[10px] font-medium">Payment Sync</span>
-                          <span className="font-bold text-[#093824] block">Paystack/NIBSS</span>
-                        </div>
-                      </div>
-
-                      <div className="border border-slate-200 rounded-lg p-2.5 bg-[#F7F9F8] text-xs space-y-1">
-                        <div className="flex justify-between items-center text-slate-700 font-medium">
-                          <span>[DISPATCH #189] Apapa Terminal Hub</span>
-                          <span className="text-[#059669] font-bold font-mono">1,400 Units Dispatched</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="p-6">
-                    <div className="flex items-center justify-between gap-2 mb-2">
-                      <h3 className="text-xl font-bold font-display text-[#0B1F17]">
-                        Enterprise Web Portals
-                      </h3>
-                      <span className="text-[11px] font-semibold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200/70 whitespace-nowrap">
-                        B2B Operations Hub
-                      </span>
-                    </div>
-                    <p className="text-[#4B5563] text-sm leading-relaxed mb-6">
-                      Custom digital portals enabling distributors and FMCG wholesalers to inspect live inventory levels, issue automated e-invoices, manage vendor credit terms, and reconcile settlements securely online.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="px-6 pb-6 pt-0">
-                  <button
-                    type="button"
-                    onClick={() => onSelectService('Business portals')}
-                    className="w-full py-2.5 px-4 rounded-lg bg-[#093824] hover:bg-[#0D4A30] text-white font-semibold text-xs transition-all shadow-xs inline-flex items-center justify-center gap-1.5 cursor-pointer"
-                  >
-                    <span>Explore Enterprise Portals</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </div>

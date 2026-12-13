@@ -14,7 +14,7 @@ import { ContactSection, type ContactFormData } from './components/ContactSectio
 import { FooterSection } from './components/FooterSection';
 import { INITIAL_PROJECTS } from './data/initialData';
 import type { Project } from './types';
-import { ArrowUp, ChevronDown, Globe, GraduationCap, HardHat, Layers, ShieldCheck, X } from 'lucide-react';
+import { ArrowUp, ChevronDown, GraduationCap, HardHat, Layers, ShieldCheck, X } from 'lucide-react';
 
 const NAVIGATION_ITEMS = [
   { id: 'about', label: 'About' },
@@ -26,7 +26,7 @@ const NAVIGATION_ITEMS = [
 
 export function App() {
   const [activeSection, setActiveSection] = useState<'top' | 'about' | 'sectors' | 'capabilities' | 'why-neotro' | 'partners' | 'contact'>('top');
-  const [platformCategory, setPlatformCategory] = useState<'education' | 'construction' | 'websites'>('education');
+  const [platformCategory, setPlatformCategory] = useState<'education' | 'construction'>('education');
   const [solutionsDropdownOpen, setSolutionsDropdownOpen] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [formSubmitted, setFormSubmitted] = useState(false);
@@ -368,7 +368,7 @@ export function App() {
                             <GraduationCap className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
                             <div>
                               <span className="text-xs font-bold text-[#0B1F17] block">Education Platforms</span>
-                              <span className="text-[11px] font-normal text-slate-500">School Portal, Lecturra AI, SmartCheck</span>
+                              <span className="text-[11px] font-normal text-slate-500">School Portal &amp; Lecturra AI</span>
                             </div>
                           </button>
 
@@ -384,23 +384,7 @@ export function App() {
                             <HardHat className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
                             <div>
                               <span className="text-xs font-bold text-[#0B1F17] block">Construction &amp; QS Suite</span>
-                              <span className="text-[11px] font-normal text-slate-500">Neoppe BOQ Takeoff, TakeoffPro</span>
-                            </div>
-                          </button>
-
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setPlatformCategory('websites');
-                              setSolutionsDropdownOpen(false);
-                              scrollToSection('sectors');
-                            }}
-                            className="w-full text-left px-3 py-2.5 rounded-lg hover:bg-[#F7F9F8] transition-colors flex items-start gap-3 cursor-pointer"
-                          >
-                            <Globe className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
-                            <div>
-                              <span className="text-xs font-bold text-[#0B1F17] block">Websites &amp; Enterprise Portals</span>
-                              <span className="text-[11px] font-normal text-slate-500">Custom Web Apps &amp; OmniBiz B2B</span>
+                              <span className="text-[11px] font-normal text-slate-500">Neoppe BOQ Takeoff</span>
                             </div>
                           </button>
 
