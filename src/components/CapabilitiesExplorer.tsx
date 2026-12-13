@@ -91,7 +91,7 @@ const CAPABILITIES: CapabilityItem[] = [
     id: 'construction-qs',
     title: 'Digital Takeoff & Cost Intelligence Suites',
     shortTitle: 'Construction Takeoff',
-    tag: 'NEOPPE PLATFORM',
+    tag: 'NORRO QS',
     icon: <HardHat className="w-4 h-4" />,
     summary:
       'Precision quantity surveying tools converting CAD and PDF architectural drawings into structured Bills of Quantities (BOQ), material schedules, and live market rate analyses.',

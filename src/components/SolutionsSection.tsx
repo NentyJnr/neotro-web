@@ -4,14 +4,12 @@ import { GraduationCap, HardHat, ArrowRight } from 'lucide-react';
 interface SolutionsSectionProps {
   platformCategory: 'education' | 'construction';
   onSelectCategory: (category: 'education' | 'construction') => void;
-  onSelectService: (service: string) => void;
   onDiscussProject: () => void;
 }
 
 export const SolutionsSection: React.FC<SolutionsSectionProps> = ({
   platformCategory,
   onSelectCategory,
-  onSelectService,
   onDiscussProject
 }) => {
   return (
@@ -209,7 +207,7 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({
             </div>
 
             <div className="grid grid-cols-1 max-w-2xl gap-8">
-              {/* PLATFORM 1: Neoppe QS Takeoff Engine */}
+              {/* PLATFORM 1: Norro QS */}
               <div className="bg-white rounded-2xl overflow-hidden border border-[#E5E7EB] shadow-xs hover:shadow-lg transition-all flex flex-col justify-between group">
                 <div>
                   <div className="bg-slate-100 px-5 py-3 border-b border-slate-200 flex items-center justify-between">
@@ -219,12 +217,17 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({
                     <span className="text-[11px] font-mono text-slate-500 font-semibold">Digital Takeoff &amp; BOQ Engine</span>
                   </div>
 
-                  <div className="p-5 bg-[#091E15] border-b border-slate-200 text-white">
+                  <a
+                    href="https://norro-qs.vercel.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block p-5 bg-[#091E15] border-b border-slate-200 text-white hover:bg-[#0D291D] transition-colors"
+                  >
                     <div className="bg-black/40 rounded-xl border border-emerald-900/60 p-4 space-y-3">
                       <div className="flex items-center justify-between border-b border-emerald-800/40 pb-2">
                         <div className="flex items-center gap-2">
                           <div className="w-5 h-5 rounded bg-[#10B981] text-[#093824] font-black text-xs flex items-center justify-center">N</div>
-                          <span className="font-bold text-xs text-white">Neoppe BOQ Takeoff</span>
+                          <span className="font-bold text-xs text-white">Norro QS BOQ Takeoff</span>
                         </div>
                         <span className="bg-emerald-500/20 text-emerald-300 text-[11px] font-bold px-2 py-0.5 rounded border border-emerald-500/40">
                           Live Calc
@@ -250,32 +253,33 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({
                         <div>[TAKEOFF 04-A] 225mm Blockwall: 342.8m² @ ₦2,450/m²</div>
                       </div>
                     </div>
-                  </div>
+                  </a>
 
                   <div className="p-6">
                     <div className="flex items-center justify-between gap-2 mb-2">
                       <h3 className="text-xl font-bold font-display text-[#0B1F17]">
-                        Neoppe
+                        Norro QS
                       </h3>
                       <span className="text-[11px] font-semibold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200/70 whitespace-nowrap">
-                        QS Takeoff Platform
+                        QS Takeoff &amp; Commercial Platform
                       </span>
                     </div>
                     <p className="text-[#4B5563] text-sm leading-relaxed mb-6">
-                      A quantity surveying takeoff platform that turns architectural drawings into live Bills of Quantities (BOQ), automated unit rate analyses, and precise material estimates in a fraction of traditional manual time.
+                      A quantity surveying and commercial platform that turns CAD &amp; PDF drawings into auditable Bills of Quantities (BOQ), automated rate analyses, vendor quote comparisons, and interim valuations in a fraction of manual time.
                     </p>
                   </div>
                 </div>
 
                 <div className="px-6 pb-6 pt-0">
-                  <button
-                    type="button"
-                    onClick={() => onSelectService('Construction & QS technology')}
+                  <a
+                    href="https://norro-qs.vercel.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="w-full py-2.5 px-4 rounded-lg bg-[#093824] hover:bg-[#0D4A30] text-white font-semibold text-xs transition-all shadow-xs inline-flex items-center justify-center gap-1.5 cursor-pointer"
                   >
-                    <span>Explore Neoppe Takeoff</span>
+                    <span>Explore Norro QS</span>
                     <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
+                  </a>
                 </div>
               </div>
             </div>

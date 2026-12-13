@@ -384,7 +384,7 @@ export function App() {
                             <HardHat className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
                             <div>
                               <span className="text-xs font-bold text-[#0B1F17] block">Construction &amp; QS Suite</span>
-                              <span className="text-[11px] font-normal text-slate-500">Neoppe BOQ Takeoff</span>
+                              <span className="text-[11px] font-normal text-slate-500">Norro QS BOQ Takeoff</span>
                             </div>
                           </button>
 
@@ -465,7 +465,6 @@ export function App() {
       <SolutionsSection
         platformCategory={platformCategory}
         onSelectCategory={setPlatformCategory}
-        onSelectService={(service) => scrollToSection('contact', service)}
         onDiscussProject={() => scrollToSection('contact')}
       />
 

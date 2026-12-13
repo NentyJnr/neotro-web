@@ -66,7 +66,7 @@ export const AfricaMotionMap: React.FC = () => {
       city: 'Johannesburg',
       x: 7100,
       y: 9950,
-      product: 'Neoppe QS Takeoff',
+      product: 'Norro QS Takeoff',
       metric: 'Target City',
       description: 'Quantity surveying bill generation & audit parity'
     },
