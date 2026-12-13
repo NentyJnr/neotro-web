@@ -58,7 +58,7 @@ export const ProvenAtScaleSection: React.FC<ProvenAtScaleSectionProps> = ({
               >
                 {showLogo ? (
                   <div
-                    className={`w-full h-16 rounded-xl flex items-center justify-center mb-4 px-4 py-2 overflow-hidden border ${
+                    className={`w-full h-20 rounded-xl flex items-center justify-center mb-4 px-4 py-2 overflow-hidden border ${
                       partner.darkLogoBg
                         ? 'bg-[#0B1F17] border-[#093824]'
                         : 'bg-slate-50/70 border-slate-200/80'
@@ -69,7 +69,7 @@ export const ProvenAtScaleSection: React.FC<ProvenAtScaleSectionProps> = ({
                       alt={`${partner.name} logo`}
                       loading="lazy"
                       onError={() => setFailedLogos(prev => ({ ...prev, [partner.name]: true }))}
-                      className="max-h-12 w-auto max-w-full object-contain"
+                      className="max-h-16 w-auto max-w-full object-contain"
                     />
                   </div>
                 ) : (

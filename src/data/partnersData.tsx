@@ -55,8 +55,9 @@ export const DEFAULT_PARTNERS: PartnerItem[] = [
   },
   {
     name: "Dotmond School",
-    subtitle: "Primary & Secondary",
+    subtitle: "Steady Progress, Brighter Future",
     type: "Academic Institution",
+    logoUrl: "/logos/dotmond-logo.png",
     tag: "Tuition & Grading",
     icon: (
       <svg className="w-5 h-5 text-[#093824]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
