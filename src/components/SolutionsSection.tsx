@@ -217,43 +217,22 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({
                     <span className="text-[11px] font-mono text-slate-500 font-semibold">Digital Takeoff &amp; BOQ Engine</span>
                   </div>
 
-                  <a
-                    href="https://norro-qs.vercel.app/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block p-5 bg-[#091E15] border-b border-slate-200 text-white hover:bg-[#0D291D] transition-colors"
-                  >
-                    <div className="bg-black/40 rounded-xl border border-emerald-900/60 p-4 space-y-3">
-                      <div className="flex items-center justify-between border-b border-emerald-800/40 pb-2">
-                        <div className="flex items-center gap-2">
-                          <div className="w-5 h-5 rounded bg-[#10B981] text-[#093824] font-black text-xs flex items-center justify-center">N</div>
-                          <span className="font-bold text-xs text-white">Norro QS BOQ Takeoff</span>
-                        </div>
-                        <span className="bg-emerald-500/20 text-emerald-300 text-[11px] font-bold px-2 py-0.5 rounded border border-emerald-500/40">
-                          Live Calc
-                        </span>
-                      </div>
-
-                      <div className="grid grid-cols-3 gap-2 text-xs">
-                        <div className="bg-emerald-950/60 p-2 rounded-lg border border-emerald-800/30">
-                          <span className="text-emerald-400/80 block text-[10px] font-medium">Wall Area</span>
-                          <span className="font-bold text-white block">342.8 m²</span>
-                        </div>
-                        <div className="bg-emerald-950/60 p-2 rounded-lg border border-emerald-800/30">
-                          <span className="text-emerald-400/80 block text-[10px] font-medium">Volume</span>
-                          <span className="font-bold text-white block">48.5 m³</span>
-                        </div>
-                        <div className="bg-emerald-950/60 p-2 rounded-lg border border-emerald-800/30">
-                          <span className="text-emerald-400/80 block text-[10px] font-medium">Efficiency</span>
-                          <span className="font-bold text-[#10B981] block">85% Faster</span>
-                        </div>
-                      </div>
-
-                      <div className="bg-black/60 rounded-lg p-2 border border-emerald-900/40 font-mono text-[10.5px] text-emerald-300">
-                        <div>[TAKEOFF 04-A] 225mm Blockwall: 342.8m² @ ₦2,450/m²</div>
-                      </div>
-                    </div>
-                  </a>
+                  <div className="p-4 sm:p-5 bg-gradient-to-br from-emerald-900/5 via-slate-50 to-emerald-50/20 border-b border-slate-200">
+                    <a
+                      href="https://norro-qs.vercel.app/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block relative rounded-xl overflow-hidden border border-slate-200 shadow-sm bg-white aspect-[1024/537] group/preview"
+                    >
+                      <img
+                        src="/images/norro-qs-portal.jpg"
+                        alt="Norro QS - Quantity Surveying & Commercial Platform"
+                        className="w-full h-full object-cover object-top transition-transform duration-500 group-hover/preview:scale-[1.03]"
+                        loading="lazy"
+                      />
+                      <div className="absolute inset-0 ring-1 ring-inset ring-black/5 rounded-xl pointer-events-none" />
+                    </a>
+                  </div>
 
                   <div className="p-6">
                     <div className="flex items-center justify-between gap-2 mb-2">
