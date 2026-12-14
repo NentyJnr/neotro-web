@@ -3,12 +3,10 @@ import {
   ArrowRight,
   CheckCircle2,
   Cpu,
-  Fingerprint,
   GraduationCap,
   HardHat,
   Layers,
-  ShieldCheck,
-  ShoppingBag
+  ShieldCheck
 } from 'lucide-react';
 
 interface CapabilityItem {
@@ -67,67 +65,25 @@ const CAPABILITIES: CapabilityItem[] = [
     serviceKey: 'AI Assessment & CBT'
   },
   {
-    id: 'biometrics',
-    title: 'Hardware-Synced Biometric & RFID Attendance',
-    shortTitle: 'Biometric & RFID Sync',
-    tag: 'SMARTCHECK',
-    icon: <Fingerprint className="w-4 h-4" />,
-    summary:
-      'Gate and facility verification systems pairing physical RFID/NFC smart cards and biometric terminals with cloud dashboards and instant guardian/HR notifications.',
-    deliverables: [
-      'Sub-second NFC/RFID and biometric check-in synchronization to cloud logs',
-      'Automated SMS and WhatsApp arrival/departure alerts for parents and admins',
-      'Anti-proxy timestamp verification for schools, corporate offices, and sites',
-      'Audit-ready daily, weekly, and termly attendance compliance exports'
-    ],
-    highlights: [
-      { label: 'Verification Speed', value: '< 1 Second' },
-      { label: 'Proxy Prevention', value: 'Hardware Verified' },
-      { label: 'Alert Dispatch', value: 'Instant SMS' }
-    ],
-    serviceKey: 'Attendance & ID systems'
-  },
-  {
     id: 'construction-qs',
-    title: 'Digital Takeoff & Cost Intelligence Suites',
-    shortTitle: 'Construction Takeoff',
+    title: 'Norro QS — Takeoff & Commercial Platform',
+    shortTitle: 'Norro QS Takeoff',
     tag: 'NORRO QS',
     icon: <HardHat className="w-4 h-4" />,
     summary:
-      'Precision quantity surveying tools converting CAD and PDF architectural drawings into structured Bills of Quantities (BOQ), material schedules, and live market rate analyses.',
+      'A quantity surveying and commercial platform that turns CAD & PDF drawings into auditable Bills of Quantities (BOQ), automated rate analyses, vendor quote comparisons, and interim valuations in a fraction of manual time.',
     deliverables: [
-      'Direct measurement extraction from PDF and CAD structural blueprints',
-      'Automated BESMM4-aligned Bills of Quantities (BOQ) and concrete/rebar schedules',
-      'Dynamic material rate databases reflecting Nigerian construction market pricing',
-      'Side-by-side subcontractor tender comparison and variance auditing'
+      'Direct measurement extraction from CAD and PDF architectural blueprints',
+      'Auditable Bills of Quantities (BOQ) and automated unit rate analyses',
+      'Structured vendor quote comparisons and subcontractor tender leveling',
+      'Interim valuations and live commercial tracking across construction stages'
     ],
     highlights: [
       { label: 'Takeoff Speed', value: '85% Faster' },
-      { label: 'Standard', value: 'BESMM4 Aligned' },
-      { label: 'Tender Variance', value: '±1.2% Precision' }
+      { label: 'Commercial Tools', value: 'BOQ & Valuations' },
+      { label: 'Tender Precision', value: 'Auditable Output' }
     ],
     serviceKey: 'Construction & QS technology'
-  },
-  {
-    id: 'b2b-commerce',
-    title: 'Custom Web Applications & B2B Commerce Hubs',
-    shortTitle: 'Enterprise Web Portals',
-    tag: 'BESPOKE WEB',
-    icon: <ShoppingBag className="w-4 h-4" />,
-    summary:
-      'Zero-template corporate websites, distributor order consoles, and operations dashboards built from scratch with modern React, TypeScript, and local payment gateway integrations.',
-    deliverables: [
-      'Custom UI architecture engineered around your brand—no generic templates',
-      'Live stock visibility, e-invoicing, credit control, and dispatch tracking',
-      'Native Paystack, NIBSS, and institutional bank reconciliation workflows',
-      'SEO-ready markup, sub-second page transitions, and custom admin consoles'
-    ],
-    highlights: [
-      { label: 'Payment Rails', value: 'Paystack / NIBSS' },
-      { label: 'Load Speed', value: '< 1s LCP Target' },
-      { label: 'Codebase', value: '100% Bespoke' }
-    ],
-    serviceKey: 'Business portals'
   },
   {
     id: 'security-sla',
